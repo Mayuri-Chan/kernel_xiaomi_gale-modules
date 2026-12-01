@@ -1,3 +1,4 @@
+load(":kernel/kleaf/ext_repo_path.bzl", "EXT_MODULES_REPO_PATH")
 load(":kernel/kleaf/mgk_modules.bzl",
      "mgk_module_outs",
      "mgk_module_eng_outs",
@@ -11,48 +12,48 @@ mgk_64_defconfig = "mgk_64_k66_defconfig"
 
 mgk_64_kleaf_modules = [
     # keep sorted
-    "//vendor/mediatek/kernel_modules/connectivity/bt/mt66xx:btif",
-    "//vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/wmt:wmt",
-    "//vendor/mediatek/kernel_modules/connectivity/common:wmt_drv",
-    "//vendor/mediatek/kernel_modules/connectivity/connfem:connfem",
-    "//vendor/mediatek/kernel_modules/connectivity/conninfra:conninfra",
-    "//vendor/mediatek/kernel_modules/connectivity/fmradio:fmradio",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v010:gps_drv_dl_v010",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/gps_pwr:gps_pwr",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/gps_scp:gps_scp",
-    "//vendor/mediatek/kernel_modules/connectivity/gps/gps_stp:gps_drv_stp",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac1x:wmt_chrdev_wifi",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac2x:wmt_chrdev_wifi_connac2",
-    "//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/wlan_page_pool:wlan_page_pool",
-    "//vendor/mediatek/kernel_modules/afs_common_utils:jank_detection_common_utils",
-    "//vendor/mediatek/kernel_modules/afs_core_cus:jank_detection_core_cus",
-    "//vendor/mediatek/kernel_modules/gpu:gpu",
-    "//vendor/mediatek/kernel_modules/hbt_driver_cus:hbt_cus",
-    "//vendor/mediatek/kernel_modules/hbt_driver:hbt_int",
-    "//vendor/mediatek/kernel_modules/mtkcam/camsys:camsys",
-    "//vendor/mediatek/kernel_modules/mtkcam/cam_cal/src_v4l2/custom:mtk_cam_cal",
-    "//vendor/mediatek/kernel_modules/mtkcam/ccusys:ccusys",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsensor:mtk_imgsensor",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsys/common:imgsys_common",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsys/imgsys/isp8:imgsys_8",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsys/imgsys/isp7sp:imgsys_7sp",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsys/imgsys/isp7s:imgsys_7s",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsys/imgsys/isp71:imgsys_71",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsys/imgsys/cmdq/legacy:imgsys_cmdq",
-    "//vendor/mediatek/kernel_modules/mtkcam/imgsys/imgsys/cmdq/isp8:imgsys_cmdq_isp8",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-aie:mtk-aie",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-mae:mtk_mae",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-hcp/legacy:mtk-hcp",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-hcp/isp8:mtk-hcp-isp8",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-ipesys-me:mtk-ipesys-me",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-dpe:mtk-dpe",
-    "//vendor/mediatek/kernel_modules/mtkcam/mtk-pda:mtk-pda",
-    "//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps",
-    "//vendor/mediatek/kernel_modules/mtkcam/scpsys/mtk-aov:mtk_aov",
-    "//vendor/mediatek/kernel_modules/mtkcam/isp_pspm:isp_pspm",
-    "//vendor/mediatek/kernel_modules/sched_cus:sched_cus",
-    "//vendor/mediatek/kernel_modules/mtkcam/img_frm_sync:mtk-img-frm-sync",
-    "//vendor/mediatek/kernel_modules/task_turbo_cus:task_turbo_cus",
+    "//{}/connectivity/bt/mt66xx:btif".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/bt/mt66xx/wmt:wmt".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/common:wmt_drv".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/connfem:connfem".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/conninfra:conninfra".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/fmradio:fmradio".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/gps/data_link/plat/v010:gps_drv_dl_v010".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/gps/gps_pwr:gps_pwr".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/gps/gps_scp:gps_scp".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/gps/gps_stp:gps_drv_stp".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/wlan/adaptor/build/connac1x:wmt_chrdev_wifi".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/wlan/adaptor/build/connac2x:wmt_chrdev_wifi_connac2".format(EXT_MODULES_REPO_PATH),
+    "//{}/connectivity/wlan/adaptor/wlan_page_pool:wlan_page_pool".format(EXT_MODULES_REPO_PATH),
+    "//{}/afs_common_utils:jank_detection_common_utils".format(EXT_MODULES_REPO_PATH),
+    "//{}/afs_core_cus:jank_detection_core_cus".format(EXT_MODULES_REPO_PATH),
+    "//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH),
+    "//{}/hbt_driver_cus:hbt_cus".format(EXT_MODULES_REPO_PATH),
+    "//{}/hbt_driver:hbt_int".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/camsys:camsys".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/cam_cal/src_v4l2/custom:mtk_cam_cal".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/ccusys:ccusys".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/imgsensor:mtk_imgsensor".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/imgsys/common:imgsys_common".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/imgsys/imgsys/isp8:imgsys_8".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/imgsys/imgsys/isp7sp:imgsys_7sp".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/imgsys/imgsys/isp7s:imgsys_7s".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/imgsys/imgsys/isp71:imgsys_71".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/imgsys/imgsys/cmdq/legacy:imgsys_cmdq".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/imgsys/imgsys/cmdq/isp8:imgsys_cmdq_isp8".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/mtk-aie:mtk-aie".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/mtk-mae:mtk_mae".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/mtk-hcp/legacy:mtk-hcp".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/mtk-hcp/isp8:mtk-hcp-isp8".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/mtk-ipesys-me:mtk-ipesys-me".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/mtk-dpe:mtk-dpe".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/mtk-pda:mtk-pda".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/scpsys/mtk-aov:mtk_aov".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/isp_pspm:isp_pspm".format(EXT_MODULES_REPO_PATH),
+    "//{}/sched_cus:sched_cus".format(EXT_MODULES_REPO_PATH),
+    "//{}/mtkcam/img_frm_sync:mtk-img-frm-sync".format(EXT_MODULES_REPO_PATH),
+    "//{}/task_turbo_cus:task_turbo_cus".format(EXT_MODULES_REPO_PATH),
 ]
 
 mgk_64_kleaf_eng_modules = [
@@ -1094,16 +1095,16 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/misc/mediatek/performance/fpsgo_v3/mtk_fpsgo.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/performance/frs/frs.ko")
 
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/met_drv_secure_v3:met_drv_secure_v3_default")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/met_drv_v3:met_drv_v3_default")
+        mgk_64_kleaf_modules.append("//{}/met_drv_secure_v3:met_drv_secure_v3_default".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/met_drv_v3:met_drv_v3_default".format(EXT_MODULES_REPO_PATH))
 
     if "thinmodem.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/wwan/tmi3:tmi3")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpio_sap_ctrl:gpio_sap_ctrl")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/wwan/pwrctl/common:wwan_gpio_pwrctl")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/conninfra:conninfra")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/conninfra/build/thinmd:conninfra")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/thinmd_exception:thinmd_exception")
+        mgk_64_kleaf_modules.append("//{}/wwan/tmi3:tmi3".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpio_sap_ctrl:gpio_sap_ctrl".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/wwan/pwrctl/common:wwan_gpio_pwrctl".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/conninfra:conninfra".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/connectivity/conninfra/build/thinmd:conninfra".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/thinmd_exception:thinmd_exception".format(EXT_MODULES_REPO_PATH))
         mgk_64_device_modules.remove("drivers/misc/mediatek/ccci_util/ccci_util_lib.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/ccmni/ccmni.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/eccci/ccci_auxadc.ko")
@@ -1124,11 +1125,11 @@ def get_overlay_modules_list():
         mgk_64_common_user_modules.append("drivers/pps/clients/pps-gpio.ko")
 
     if "mt6877_overlay.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac2x/6877:wlan_drv_gen4m_6877")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6877")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/isp_pspm:isp_pspm")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac2x/6877:wlan_drv_gen4m_6877".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6877".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/isp_pspm:isp_pspm".format(EXT_MODULES_REPO_PATH))
         mgk_64_platform_device_modules.update({"drivers/pinctrl/mediatek/pinctrl-mt6877.ko":"mt6877"})
         mgk_64_device_modules.remove("drivers/misc/mediatek/performance/mtk_perf_ioctl_magt.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/performance/pelt_hint/mtk_pelt_hint.ko")
@@ -1385,9 +1386,9 @@ def get_overlay_modules_list():
         mgk_64_device_modules.append("drivers/misc/mediatek/cameraisp/rsc/camera_rsc_isp6s.ko")
 
     if "mt6781_overlay.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac1x/6781:wlan_drv_gen4m_6781")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6781")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac1x/6781:wlan_drv_gen4m_6781".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6781".format(EXT_MODULES_REPO_PATH))
         mgk_64_platform_device_modules.update({"drivers/gpu/mediatek/gpufreq/v2_legacy/mtk_gpufreq_mt6781.ko":"mt6781"})
         #mgk_64_device_modules.append("drivers/gpu/mediatek/gpufreq/v2_legacy/mtk_gpufreq_mt6781.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/adsp/v1/adsp-v1.ko")
@@ -1507,7 +1508,7 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/gpu/drm/mediatek/mediatek_v2/mtk_aod_scp.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/apusys/power/apu_top.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/apusys/sapu/sapu.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/scpsys/mtk-aov:mtk_aov")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/scpsys/mtk-aov:mtk_aov".format(EXT_MODULES_REPO_PATH))
 
         mgk_64_device_modules.append("drivers/misc/mediatek/thermal/thermal_monitor.ko")
         mgk_64_device_modules.remove("drivers/thermal/mediatek/backlight_cooling.ko")
@@ -1573,7 +1574,7 @@ def get_overlay_modules_list():
 
         mgk_64_device_modules.append("drivers/misc/mediatek/conn_md/conn_md_drv.ko")
 
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
         mgk_64_device_modules.append("drivers/regulator/mt6358-regulator.ko")
         #mgk_64_device_modules.append("drivers/misc/mediatek/pmic_protect/mt63xx-oc-debug.ko")
         mgk_64_device_modules.append("drivers/misc/mediatek/dvfsrc/dvfsrc-opp-mt6781.ko")
@@ -1679,13 +1680,13 @@ def get_overlay_modules_list():
 
 
     if "mt6768_overlay.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac1x/6768:wlan_drv_gen4m_6768")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6768")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/mtk-aie:mtk-aie")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/scpsys/mtk-aov:mtk_aov")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/isp_pspm:isp_pspm")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac1x/6768:wlan_drv_gen4m_6768".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6768".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/mtk-aie:mtk-aie".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/scpsys/mtk-aov:mtk_aov".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/isp_pspm:isp_pspm".format(EXT_MODULES_REPO_PATH))
         mgk_64_device_modules.remove("drivers/misc/mediatek/performance/mtk_perf_ioctl_magt.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/performance/pelt_hint/mtk_pelt_hint.ko")
         mgk_64_common_eng_modules.remove("drivers/firmware/arm_ffa/ffa-module.ko")
@@ -2147,7 +2148,7 @@ def get_overlay_modules_list():
         mgk_64_platform_device_modules.pop("drivers/soc/mediatek/devapc/device-apc-mt6991.ko")
 
     if "mt6761_overlay.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac1x/6765:wlan_drv_gen4m_6765")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac1x/6765:wlan_drv_gen4m_6765".format(EXT_MODULES_REPO_PATH))
 
         mgk_64_device_modules.remove("drivers/misc/mediatek/performance/mtk_perf_ioctl_magt.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/performance/pelt_hint/mtk_pelt_hint.ko")
@@ -2311,7 +2312,7 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/media/platform/mtk-vcu/mtk-vcu.ko")
         mgk_64_device_modules.remove("drivers/soc/mediatek/mtk-mmdvfs-v3.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/qos/mtk_qos.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/scpsys/mtk-aov:mtk_aov")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/scpsys/mtk-aov:mtk_aov".format(EXT_MODULES_REPO_PATH))
         mgk_64_platform_device_modules.pop("drivers/clk/mediatek/clk-chk-mt6989.ko")
         mgk_64_platform_device_modules.pop("drivers/clk/mediatek/pd-chk-mt6989.ko")
         mgk_64_platform_device_modules.pop("drivers/clk/mediatek/clk-chk-mt6991.ko")
@@ -2417,8 +2418,8 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/misc/mediatek/ssc/debug/v2/mtk-ssc-dbg-v2.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/ssc/mtk-ssc.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/mcupm/v2/mcupm.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6761")
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6761".format(EXT_MODULES_REPO_PATH))
 
         mgk_64_device_modules.remove("drivers/tee/teei/510/isee-ffa.ko")
         mgk_64_device_modules.append("drivers/tee/teei/515/isee.ko")
@@ -2494,14 +2495,14 @@ def get_overlay_modules_list():
         mgk_64_platform_device_modules.update({"sound/soc/mediatek/common_int/mtk-soc-tdm-capture.ko":"mt6761"})
         mgk_64_platform_device_modules.update({"sound/soc/mediatek/common_int/mtk-soc-pcm-hp-impedance.ko":"mt6761"})
         mgk_64_platform_device_modules.update({"sound/soc/mediatek/common_int/mtk-soc-machine.ko":"mt6761"})
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/isp_pspm:isp_pspm")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/isp_pspm:isp_pspm".format(EXT_MODULES_REPO_PATH))
         mgk_64_device_modules.append("drivers/misc/mediatek/scp/cm4/scp.ko")
         mgk_64_device_modules.remove("sound/soc/codecs/mt6338-accdet.ko")
         mgk_64_device_modules.remove("sound/soc/codecs/mt6681-accdet.ko")
         mgk_64_device_modules.remove("drivers/gpu/drm/mediatek/mediatek_v2/mtk_aod_scp.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/pkvm_tmem/pkvm_tmem.ko")
         mgk_64_device_modules.append("drivers/mmc/host/mtk-mmc-swcqhci.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
         mgk_64_common_eng_modules.remove("drivers/perf/arm_dsu_pmu.ko")
         mgk_64_common_userdebug_modules.remove("drivers/perf/arm_dsu_pmu.ko")
         mgk_64_common_user_modules.remove("drivers/perf/arm_dsu_pmu.ko")
@@ -2625,7 +2626,7 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/thermal/mediatek/vtskin_temp.ko")
         mgk_64_device_modules.remove("drivers/thermal/mediatek/wifi_cooling.ko")
         mgk_64_device_modules.remove("drivers/thermal/mediatek/cpu_isolate_cooling.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
 
         mgk_64_device_modules.remove("drivers/devfreq/mtk-dvfsrc-devfreq.ko")
         mgk_64_device_modules.remove("drivers/interconnect/mediatek/mtk-emi.ko")
@@ -2649,8 +2650,8 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/misc/mediatek/iommu/smmu_secure.ko")
         mgk_64_device_modules.append("drivers/misc/mediatek/iommu/iommu_gz.ko")
 
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6771")
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6771".format(EXT_MODULES_REPO_PATH))
         mgk_64_platform_device_modules.pop("drivers/gpu/mediatek/gpu_pdma/mtk_gpu_pdma_mt6991.ko")
         mgk_64_device_modules.remove("drivers/gpu/mediatek/gpueb/mtk_gpueb.ko")
         mgk_64_device_modules.remove("drivers/gpu/mediatek/gpueb/mtk_ghpm.ko")
@@ -2835,7 +2836,7 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/gpu/drm/mediatek/mediatek_v2/mtk_aod_scp.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/apusys/sapu/sapu.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/apusys/power/apu_top.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/scpsys/mtk-aov:mtk_aov")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/scpsys/mtk-aov:mtk_aov".format(EXT_MODULES_REPO_PATH))
 
         mgk_64_platform_device_modules.pop("sound/soc/mediatek/mt6886/mt6886-mt6368.ko")
         mgk_64_platform_device_modules.pop("sound/soc/mediatek/mt6886/snd-soc-mt6886-afe.ko")
@@ -2916,11 +2917,11 @@ def get_overlay_modules_list():
         mgk_64_device_modules.append("drivers/misc/mediatek/sensor/1.0/step_counter/stepsignhub/stepsignhub.ko")
 
     if "mt6893_overlay.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac2x/6893:wlan_drv_gen4m_6893")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6893")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/isp_pspm:isp_pspm")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac2x/6893:wlan_drv_gen4m_6893".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6893".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/isp_pspm:isp_pspm".format(EXT_MODULES_REPO_PATH))
         mgk_64_platform_device_modules.update({"drivers/clk/mediatek/clk-mt6893-apu0.ko":"mt6893"})
         mgk_64_platform_device_modules.update({"drivers/clk/mediatek/clk-mt6893-apu1.ko":"mt6893"})
         mgk_64_platform_device_modules.update({"drivers/clk/mediatek/clk-mt6893-apu2.ko":"mt6893"})
@@ -3225,7 +3226,7 @@ def get_overlay_modules_list():
         mgk_64_platform_device_modules.pop("drivers/misc/mediatek/slbc/slbc_mt6991.ko")
 
     if "mt6765_overlay.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac1x/6765:wlan_drv_gen4m_6765")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac1x/6765:wlan_drv_gen4m_6765".format(EXT_MODULES_REPO_PATH))
         mgk_64_platform_device_modules.update({"drivers/regulator/mt6357-regulator.ko":"mt6765"})
         mgk_64_platform_device_modules.update({"drivers/pinctrl/mediatek/pinctrl-mt6765.ko":"mt6765"})
         mgk_64_platform_device_modules.update({"drivers/clk/mediatek/clk-mt6765.ko":"mt6765"})
@@ -3468,8 +3469,8 @@ def get_overlay_modules_list():
 
         mgk_64_device_modules.remove("drivers/misc/mediatek/mcupm/v2/mcupm.ko")
         mgk_64_device_modules.append("drivers/misc/mediatek/dcm/mt6765_dcm.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6765")
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6765".format(EXT_MODULES_REPO_PATH))
 
         mgk_64_device_modules.remove("sound/soc/codecs/snd-soc-mt6338.ko")
         mgk_64_device_modules.remove("sound/soc/codecs/snd-soc-mt6368.ko")
@@ -3497,7 +3498,7 @@ def get_overlay_modules_list():
         mgk_64_platform_device_modules.pop("sound/soc/mediatek/mt6985/snd-soc-mt6985-afe.ko")
         mgk_64_platform_device_modules.pop("sound/soc/mediatek/mt6885/snd-soc-mt6885-afe.ko")
         mgk_64_platform_device_modules.pop("sound/soc/mediatek/mt6885/mt6885-mt6359p.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/isp_pspm:isp_pspm")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/isp_pspm:isp_pspm".format(EXT_MODULES_REPO_PATH))
 
         mgk_64_device_modules.append("drivers/misc/mediatek/scp/cm4/scp.ko")
         mgk_64_device_modules.remove("drivers/gpu/drm/mediatek/mediatek_v2/mtk_aod_scp.ko")
@@ -3507,8 +3508,8 @@ def get_overlay_modules_list():
         mgk_64_device_modules.remove("drivers/misc/mediatek/apusys/sapu/sapu.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/sensor/2.0/sensorhub/sensorhub.ko")
         mgk_64_device_modules.remove("sound/soc/codecs/mt6338-accdet.ko")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/scpsys/mtk-aov:mtk_aov")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/scpsys/mtk-aov:mtk_aov".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
 
         mgk_64_device_modules.append("drivers/misc/mediatek/sensor/1.0/accelerometer/accel_common.ko")
         mgk_64_device_modules.append("drivers/misc/mediatek/sensor/1.0/situation/situation.ko")
@@ -3582,10 +3583,10 @@ def get_overlay_modules_list():
         mgk_64_device_modules.append("drivers/mmc/host/mtk-mmc-swcqhci.ko")
 
     if "mt6833_overlay.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac1x/6833:wlan_drv_gen4m_6833")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6833")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac1x/6833:wlan_drv_gen4m_6833".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6833".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
         mgk_64_platform_device_modules.update({"drivers/gpu/mediatek/gpufreq/v2_legacy/mtk_gpufreq_mt6833.ko":"mt6833"})
         #mgk_64_device_modules.append("drivers/gpu/mediatek/gpufreq/v2_legacy/mtk_gpufreq_mt6833.ko")
         mgk_64_common_eng_modules.remove("drivers/firmware/arm_ffa/ffa-module.ko")
@@ -3836,10 +3837,10 @@ def get_overlay_modules_list():
         mgk_64_device_modules.append("drivers/misc/mediatek/cameraisp/dpe/camera_dpe_isp60.ko")
 
     if "mt6853_overlay.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac1x/6853:wlan_drv_gen4m_6853")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/gpu:gpu")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/gpu:gpu_mt6853")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac1x/6853:wlan_drv_gen4m_6853".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/gpu:gpu".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/gpu:gpu_mt6853".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/mtkcam/sched:c2ps".format(EXT_MODULES_REPO_PATH))
         mgk_64_platform_device_modules.update({"drivers/gpu/mediatek/gpufreq/v2_legacy/mtk_gpufreq_mt6853.ko":"mt6853"})
         #mgk_64_device_modules.append("drivers/gpu/mediatek/gpufreq/v2_legacy/mtk_gpufreq_mt6853.ko")
         mgk_64_device_modules.append("drivers/pinctrl/mediatek/pinctrl-mt6853.ko")
@@ -4448,14 +4449,14 @@ def get_overlay_modules_list():
         mgk_64_device_modules.append("drivers/tee/teei/400/isee.ko")
 
     if "79xx.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4-mt79xx:wlan_mt7961")
-        mgk_64_kleaf_modules.append("//vendor/mediatek/kernel_modules/connectivity/bt/linux_v2_ce:btmtk_uart_unify_ce")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v010:gps_drv_dl_v010")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/gps/gps_pwr:gps_pwr")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/gps/gps_scp:gps_scp")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/gps/gps_stp:gps_drv_stp")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac1x:wmt_chrdev_wifi")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac2x:wmt_chrdev_wifi_connac2")
-        mgk_64_kleaf_modules.remove("//vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/wlan_page_pool:wlan_page_pool")
+        mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4-mt79xx:wlan_mt7961".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.append("//{}/connectivity/bt/linux_v2_ce:btmtk_uart_unify_ce".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/gps/data_link/plat/v010:gps_drv_dl_v010".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/gps/gps_pwr:gps_pwr".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/gps/gps_scp:gps_scp".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/gps/gps_stp:gps_drv_stp".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/wlan/adaptor/build/connac1x:wmt_chrdev_wifi".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/wlan/adaptor/build/connac2x:wmt_chrdev_wifi_connac2".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/wlan/adaptor/wlan_page_pool:wlan_page_pool".format(EXT_MODULES_REPO_PATH))
 
 get_overlay_modules_list()
