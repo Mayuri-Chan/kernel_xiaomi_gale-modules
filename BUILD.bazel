@@ -35,7 +35,6 @@ genrule(
     name = "mtk_uapi_tarball",
     srcs = glob([
         "include/uapi/**/*.h",
-        "vendor/mediatek/**/include/uapi/**/*.h",
     ]),
     outs = ["mtk-uapi-headers.tar.gz"],
     cmd = """
