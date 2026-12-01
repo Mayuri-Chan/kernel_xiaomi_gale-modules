@@ -5,9 +5,7 @@ load("//kernel_device_modules-6.6:kernel/kleaf/mgk_modules.bzl",
      "mgk_module_user_outs"
 )
 
-load("@mgk_info//:dict.bzl",
-    "DEFCONFIG_OVERLAYS",
-)
+DEFCONFIG_OVERLAYS = "mt6768_overlay.config isee400_overlay.config gale.config"
 
 mgk_64_defconfig = "mgk_64_k66_defconfig"
 

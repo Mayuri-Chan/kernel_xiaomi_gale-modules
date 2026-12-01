@@ -75,6 +75,7 @@ load("//kernel_device_modules-6.6:kernel/kleaf/mgk_64.bzl",
 define_mgk(
     name = "mgk_64_k66",
     defconfig = mgk_64_defconfig,
+    defconfig_overlays = "mt6768_overlay.config isee400_overlay.config gale.config",
     kleaf_modules = mgk_64_kleaf_modules,
     kleaf_eng_modules = mgk_64_kleaf_eng_modules,
     kleaf_userdebug_modules = mgk_64_kleaf_userdebug_modules,
