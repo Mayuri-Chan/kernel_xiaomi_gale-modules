@@ -5,7 +5,7 @@ package(
 )
 
 
-load("//build/bazel_mgk_rules:mgk.bzl", "define_mgk")
+load("//vendor/mediatek/bazel_mgk_rules:mgk.bzl", "define_mgk")
 
 mgk_kmi_symbol_list = "//common:android/abi_gki_aarch64_mtk"
 
