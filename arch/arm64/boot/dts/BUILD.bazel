@@ -30,7 +30,7 @@ kernel_dtstree(
             "**/*.bzl",
         ],
     ) + [
-	    "//kernel_device_modules-6.6:mgk_dt-bindings",
+	    "//vendor/xiaomi/modules:mgk_dt-bindings",
     ],
     visibility = ["//visibility:public"],
 )
@@ -38,7 +38,7 @@ kernel_dtstree(
 filegroup(
     name = "mtk_dtbo",
     srcs = [
-        "//kernel_device_modules-6.6:mgk_64_k66.user/gale-overlay.dtbo",
+        "//vendor/xiaomi/modules:mgk_64_k66.user/gale-overlay.dtbo",
     ],
     visibility = ["//visibility:public"],
 )

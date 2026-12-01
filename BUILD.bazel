@@ -52,7 +52,7 @@ genrule(
 )
 
 # mgk_64_k66
-load("//kernel_device_modules-6.6:kernel/kleaf/mgk_64.bzl",
+load(":kernel/kleaf/mgk_64.bzl",
      "mgk_64_defconfig",
      "mgk_64_kleaf_modules",
      "mgk_64_kleaf_eng_modules",
@@ -94,6 +94,7 @@ define_mgk(
     platform_device_user_modules = mgk_64_platform_device_user_modules,
     symbol_list = mgk_kmi_symbol_list,
     dtb_files = ["gale.dtb", "gale-overlay.dtbo"],
-    dtbo_config = "//kernel_device_modules-6.6/arch/arm64/boot/dts:dtbo.cfg",
+    dtbo_config = "//vendor/xiaomi/modules/arch/arm64/boot/dts:dtbo.cfg",
     build_dtbo_image = True,
+    vendor = "xiaomi"
 )
