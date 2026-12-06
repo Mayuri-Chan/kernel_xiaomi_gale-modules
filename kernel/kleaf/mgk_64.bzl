@@ -1059,10 +1059,13 @@ def get_overlay_modules_list():
             "drivers/misc/mediatek/miev/miev.ko",
         ])
         mgk_64_device_modules.remove("drivers/input/touchscreen/GT1151/gt1151.ko")
+        mgk_64_device_modules.remove("drivers/input/touchscreen/GT9886/gt9886.ko")
+        mgk_64_device_modules.remove("drivers/input/touchscreen/GT9895/gt9895.ko")
         mgk_64_device_modules.remove("drivers/input/touchscreen/GT9896S/gt9896s.ko")
         mgk_64_device_modules.remove("drivers/input/touchscreen/legacy_gt9896s/legacy_gt9896s.ko")
         mgk_64_device_modules.remove("drivers/input/touchscreen/focaltech_touch/focaltech_touch.ko")
         mgk_64_device_modules.remove("drivers/input/touchscreen/ILITEK/ilitek_i2c.ko")
+        mgk_64_device_modules.remove("drivers/input/touchscreen/NT36672C_I2C/nt36672c_i2c.ko")
         mgk_64_device_modules.remove("drivers/input/touchscreen/NT36532/nt36532.ko")
 
     if "auto.config" in DEFCONFIG_OVERLAYS:
@@ -2157,9 +2160,13 @@ def get_overlay_modules_list():
         mgk_64_platform_device_modules.pop("drivers/misc/mediatek/mdp/mdp_drv_mt6893.ko")
         mgk_64_platform_device_modules.pop("drivers/misc/mediatek/mdp/mdp_drv_mt6991.ko")
         mgk_64_device_modules.remove("drivers/ufs/vendor/ufs-mediatek-mod-ise.ko")
+        mgk_64_device_modules.remove("drivers/tee/gud/610/MobiCoreDriver/mcDrvModule-ffa.ko")
         mgk_64_device_modules.remove("drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.ko")
         mgk_64_kleaf_modules.remove("//{}/connectivity/conninfra:conninfra".format(EXT_MODULES_REPO_PATH))
         mgk_64_kleaf_modules.remove("//{}/connectivity/wlan/adaptor/build/connac2x:wmt_chrdev_wifi_connac2".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/bt/mt66xx:btif".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/fmradio:fmradio".format(EXT_MODULES_REPO_PATH))
+        mgk_64_kleaf_modules.remove("//{}/connectivity/gps/data_link/plat/v010:gps_drv_dl_v010".format(EXT_MODULES_REPO_PATH))
 
     if "mt6761_overlay.config" in DEFCONFIG_OVERLAYS:
         mgk_64_kleaf_modules.append("//{}/connectivity/wlan/core/gen4m/build/connac1x/6765:wlan_drv_gen4m_6765".format(EXT_MODULES_REPO_PATH))
