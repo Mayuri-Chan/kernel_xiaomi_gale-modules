@@ -30,7 +30,9 @@ ufs-mediatek-mod-$(CONFIG_UFSRINGBUF)           += ufsringbuf.o
 
 
 # UFS KO with iSE enabled
+ifeq ($(CONFIG_MTK_PLAT_POWER_MT6768),)
 obj-$(CONFIG_DEVICE_MODULES_SCSI_UFS_MEDIATEK)      += ufs-mediatek-mod-ise.o
+endif
 ifeq ($(CONFIG_UFS_MEDIATEK_MT6893),y)
 ufs-mediatek-mod-ise-y                              += ../ufs-mediatek-perf.o ../ufs-mediatek-sysfs.o ../ufs-mediatek-mimic.o ../ufs-mediatek-mbrain.o
 else

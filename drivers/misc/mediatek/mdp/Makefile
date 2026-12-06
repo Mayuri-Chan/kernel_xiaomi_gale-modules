@@ -88,8 +88,10 @@ else
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6886.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6886.o
 endif
+ifeq ($(CONFIG_MTK_PLAT_POWER_MT6768),)
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6893.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6893.o
+endif
 endif
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6897.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6897.o
@@ -103,12 +105,15 @@ endif
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6989.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6989.o
 endif
+ifeq ($(CONFIG_MTK_PLAT_POWER_MT6768),)
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6991.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6991.o
+endif
 endif
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6768.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6768.o
 endif
+ifeq ($(CONFIG_MTK_PLAT_POWER_MT6768),)
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6877.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6877.o
 endif
@@ -126,6 +131,7 @@ obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6853.o
 endif
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6833.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6833.o
+endif
 endif
 ifneq ($(wildcard $(srctree)/$(src)/mdp_mt6771.c),)
 obj-$(CONFIG_MTK_MDP) += mdp_drv_mt6771.o
