@@ -2261,14 +2261,11 @@ err_buf:
     pinctrl_select_state(gf_dev->pinctrl_gpios, gf_dev->pins_spi_cs_low);
     mdelay(5);
     devm_pinctrl_put(gf_dev->pinctrl_gpios);
-    //gf_hw_power_disable(gf_dev);
-    status = regulator_disable(gf_dev->vreg);
-    pr_info("%s, regulator_disable return status valuie = :%d !\n", __func__, status);
     gf_spi_clk_enable(gf_dev, 0);
     kfree(gf_dev->spi_buffer);
     mutex_destroy(&gf_dev->buf_lock);
     mutex_destroy(&gf_dev->release_lock);
-    return -1;
+    return status;
 }
 
 /*-------------------------------------------------------------------------*/
