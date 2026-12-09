@@ -237,6 +237,30 @@ static void silfp_pwdn(struct silfp_data *fp_dev, u8 flag_avdd)
 /* -------------------------------------------------------------------- */
 /*                         init/deinit functions                        */
 /* -------------------------------------------------------------------- */
+#ifdef CONFIG_OF
+static int silfp_resolve_node_irq(struct silfp_data *fp_dev, const char *compat)
+{
+    struct device_node *node = of_find_compatible_node(NULL, NULL, compat);
+    int gpio;
+
+    if (!node) {
+        return -ENODEV;
+    }
+
+    gpio = of_get_named_gpio(node, "int-gpios", 0);
+    if (gpio_is_valid(gpio)) {
+        fp_dev->int_port = gpio;
+        fp_dev->irq = gpio_to_irq(gpio);
+    }
+    if (fp_dev->irq <= 0) {
+        fp_dev->irq = irq_of_parse_and_map(node, 0);
+    }
+    of_node_put(node);
+
+    return (fp_dev->irq > 0) ? 0 : -ENODEV;
+}
+#endif /* CONFIG_OF */
+
 static int silfp_parse_dts(struct silfp_data *fp_dev)
 {
 #ifdef CONFIG_OF
@@ -244,15 +268,18 @@ static int silfp_parse_dts(struct silfp_data *fp_dev)
     struct platform_device *pdev = NULL;
     int ret = 0;
 
+    fp_dev->int_port = -1;
+    fp_dev->irq = 0;
+
     do {
-        node = of_find_compatible_node(NULL, NULL, FP_IRQ_OF);
-        if (!node) {
-            LOG_MSG_DEBUG(ERR_LOG, "%s compatible device node is null\n", FP_IRQ_OF);
+        if (silfp_resolve_node_irq(fp_dev, "mediatek,fpsensor_fp_eint") < 0 &&
+            silfp_resolve_node_irq(fp_dev, FP_IRQ_OF) < 0) {
+            LOG_MSG_DEBUG(ERR_LOG, "failed to resolve irq from %s or %s\n",
+                          "mediatek,fpsensor_fp_eint", FP_IRQ_OF);
             ret = -1;
             break;
         }
-        fp_dev->int_port = 36; // irq_of_parse_and_map(node, 0);
-        LOG_MSG_DEBUG(INFO_LOG, "%s, irq = %d\n", __func__, fp_dev->int_port);
+        LOG_MSG_DEBUG(INFO_LOG, "%s, int_port = %d, irq = %d\n", __func__, fp_dev->int_port, fp_dev->irq);
 
         node = of_find_compatible_node(NULL, NULL, FP_PINS_OF);
         if (!node) {
@@ -261,14 +288,16 @@ static int silfp_parse_dts(struct silfp_data *fp_dev)
             break;
         }
 
-        LOG_MSG_DEBUG(INFO_LOG, "%s, irq = %d\n", __func__, fp_dev->int_port);
         pdev = of_find_device_by_node(node);
+        of_node_put(node);
+        node = NULL;
         if (!pdev) {
             LOG_MSG_DEBUG(ERR_LOG, "platform device is null\n");
             ret = -1;
             break;
         }
         fp_dev->pin.pinctrl = devm_pinctrl_get(&pdev->dev);
+        put_device(&pdev->dev);
         if (IS_ERR(fp_dev->pin.pinctrl)) {
             ret = PTR_ERR(fp_dev->pin.pinctrl);
             ret = -1;
@@ -493,10 +522,17 @@ static int silfp_resource_init(struct silfp_data *fp_dev, struct fp_dev_init_t *
     fp_dev->vddio_ldo = regulator_get(&fp_dev->spi->dev, "vddio");
 #endif /* BSP_SIL_POWER_SUPPLY_REGULATOR */
     silfp_hw_poweron(fp_dev);
-    silfp_parse_dts(fp_dev);
+    ret = silfp_parse_dts(fp_dev);
+    if (ret < 0 || fp_dev->irq <= 0) {
+        LOG_MSG_DEBUG(ERR_LOG, "[%s] failed to parse dts or resolve irq (ret=%d, irq=%d)\n",
+                      __func__, ret, fp_dev->irq);
+        status = -ENODEV;
+        goto err_irq;
+    }
     /*fp_dev->int_port = of_get_named_gpio(fp_dev->spi->dev.of_node, "irq-gpios", 0);
     fp_dev->rst_port = of_get_named_gpio(fp_dev->spi->dev.of_node, "rst-gpios", 0); */
-    LOG_MSG_DEBUG(INFO_LOG, "[%s] int_port %d, rst_port %d.\n", __func__, fp_dev->int_port, fp_dev->rst_port);
+    LOG_MSG_DEBUG(INFO_LOG, "[%s] int_port %d, rst_port %d, irq %d.\n",
+                  __func__, fp_dev->int_port, fp_dev->rst_port, fp_dev->irq);
     /*if (fp_dev->int_port >= 0 ) {
         gpio_free(fp_dev->int_port);
     }
@@ -505,7 +541,6 @@ static int silfp_resource_init(struct silfp_data *fp_dev, struct fp_dev_init_t *
         gpio_free(fp_dev->rst_port);
     }*/
     pinctrl_select_state(fp_dev->pin.pinctrl, fp_dev->pin.pins_irq);
-    fp_dev->irq = fp_dev->int_port; // gpio_to_irq(fp_dev->int_port);
     fp_dev->irq_is_disable = 0;
 
     ret = request_irq(fp_dev->irq,
@@ -561,7 +596,9 @@ err_input:
 
 err_rst:
     free_irq(fp_dev->irq, fp_dev);
-    gpio_direction_input(fp_dev->int_port);
+    if (gpio_is_valid(fp_dev->int_port)) {
+        gpio_direction_input(fp_dev->int_port);
+    }
 
 err_irq:
     // gpio_free(fp_dev->int_port);
@@ -569,6 +606,7 @@ err_irq:
     // err:
     fp_dev->int_port = -1;
     fp_dev->rst_port = -1;
+    fp_dev->irq = 0;
 
     return status;
 }

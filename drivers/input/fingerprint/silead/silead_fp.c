@@ -628,7 +628,7 @@ static int silfp_wait_irq(struct silfp_data *fp_dev)
 static int silfp_irq_status(struct silfp_data *fp_dev)
 {
     // this function is obsolete, for test purpose only.
-    if (fp_dev->int_port >= 0) {
+    if (gpio_is_valid(fp_dev->int_port)) {
         return gpio_get_value(fp_dev->int_port);
     }
     return -1;
@@ -992,7 +992,9 @@ static int silfp_resource_deinit(struct silfp_data *fp_dev)
                 free_irq(fp_dev->irq, fp_dev);
             }
 
-            gpio_direction_input(fp_dev->int_port);
+            if (gpio_is_valid(fp_dev->int_port)) {
+                gpio_direction_input(fp_dev->int_port);
+            }
 #if !defined(BSP_SIL_PLAT_MTK)
             gpio_free(fp_dev->int_port);
             if (fp_dev->rst_port >= 0) {
@@ -1092,7 +1094,10 @@ silfp_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
     switch (cmd) {
     case SIFP_IOC_INIT:
         silfp_netlink_reinit(fp_dev);
-        silfp_resource_init(fp_dev, &silfp_dev_init_d);
+        retval = silfp_resource_init(fp_dev, &silfp_dev_init_d);
+        if (retval < 0) {
+            break;
+        }
         if (copy_to_user((void __user *)arg, (void *)&silfp_dev_init_d, sizeof(struct fp_dev_init_t))) {
             retval = -EFAULT;
         }
